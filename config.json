@@ -1,0 +1,8 @@
+{
+  "dossiers_autorises": [
+    "C:\\Mes classeurs"
+  ],
+  "sauvegardes_a_garder": 20,
+  "autoriser_macros": false,
+  "delai_macro_secondes": 60
+}

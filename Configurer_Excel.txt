@@ -1,0 +1,124 @@
+﻿=====================================================================
+  SERVEUR MCP EXCEL (mcp-excel) : INSTALLER ET CONFIGURER EXCEL
+=====================================================================
+
+Ce serveur permet à Claude Code (ou opencode) de piloter Excel et ses
+macros VBA. Excel doit être installé et réglé UNE SEULE FOIS comme suit.
+
+
+---------------------------------------------------------------------
+1. AVOIR EXCEL 64 BITS
+---------------------------------------------------------------------
+
+Excel (Microsoft 365, Office 2019, 2021 ou plus récent) doit être
+installé sur ce PC, en version 64 bits.
+
+Pour vérifier : ouvrez Excel > Fichier > Compte > « À propos d'Excel ».
+La première ligne de la fenêtre doit se terminer par « 64 bits ».
+
+
+---------------------------------------------------------------------
+2. AUTORISER L'ACCÈS AU PROJET VBA (obligatoire)
+---------------------------------------------------------------------
+
+Sans ce réglage, le serveur ne peut ni lire ni écrire de macros.
+
+  1. Ouvrez Excel (un classeur vide suffit).
+  2. Fichier > Options (tout en bas à gauche).
+  3. À gauche : « Centre de gestion de la confidentialité ».
+  4. À droite : bouton « Paramètres du Centre de gestion de la
+     confidentialité... ».
+  5. À gauche : « Paramètres des macros ».
+  6. En bas, cochez :
+       [x] Accès approuvé au modèle d'objet du projet VBA
+  7. Cliquez sur OK, puis encore sur OK.
+
+Si la case est grisée (impossible à cocher), ce réglage est bloqué par
+votre entreprise : demandez à votre service informatique.
+
+
+---------------------------------------------------------------------
+3. PARAMÈTRES DES MACROS (conseillé)
+---------------------------------------------------------------------
+
+Dans la même fenêtre (« Paramètres des macros »), gardez :
+  (o) Désactiver les macros VBA avec notification
+C'est le réglage normal d'Excel et le plus sûr.
+
+Le serveur ne change jamais les réglages de sécurité d'Excel.
+Quand il ouvre un classeur, la macro automatique Workbook_Open n'est
+pas lancée.
+
+
+---------------------------------------------------------------------
+4. LANCER EXCEL ET CLAUDE CODE DE LA MÊME FAÇON
+---------------------------------------------------------------------
+
+Lancez Excel et Claude Code (ou opencode) normalement, tous les deux
+SANS « Exécuter en tant qu'administrateur ». Sinon, ils ne se voient
+pas et le serveur répond « Excel n'a pas été trouvé ».
+
+Si Excel est ouvert mais pas trouvé : cliquez une fois dans une autre
+fenêtre, puis réessayez.
+
+
+---------------------------------------------------------------------
+5. INSTALLER LE SERVEUR
+---------------------------------------------------------------------
+
+Double-cliquez sur :
+  Installer_Claude_Code.bat   pour Claude Code
+  Installer_Opencode.bat      pour opencode
+
+Puis redémarrez Claude Code ou opencode (pour opencode : quittez-le
+complètement, y compris l'icône près de l'horloge).
+
+Pour vérifier, demandez-lui : « appelle l'outil excel_status ».
+Réponse attendue : Excel trouvé, 64 bits, accès au projet VBA autorisé.
+Dans Claude Code, la commande /mcp doit montrer mcp-excel « Connected ».
+
+Pour retirer le serveur : Desinstaller_Claude_Code.bat ou
+Desinstaller_Opencode.bat.
+
+
+---------------------------------------------------------------------
+6. RÉGLAGES DU SERVEUR (config.json)
+---------------------------------------------------------------------
+
+Le fichier de réglages du serveur installé est :
+  %LOCALAPPDATA%\Programs\ExcelVbaMcp\config.json
+(collez ce chemin dans la barre d'adresse de l'Explorateur Windows,
+puis ouvrez config.json avec le Bloc-notes).
+
+  "dossiers_autorises"   Les SEULS dossiers où le serveur peut ouvrir,
+                         créer, enregistrer ou modifier des classeurs.
+                         Ajoutez vos dossiers de travail, en doublant
+                         les barres obliques inverses, par exemple :
+                           "dossiers_autorises": [
+                             "C:\\Mes classeurs",
+                             "D:\\Projets\\Excel"
+                           ],
+  "autoriser_macros"     true pour que Claude puisse lancer vos macros,
+                         false pour l'interdire (par défaut).
+  "delai_macro_secondes" Temps maximum d'une macro (60 par défaut).
+  "sauvegardes_a_garder" Nombre de copies de sécurité gardées par
+                         classeur dans le dossier _sauvegardes (20).
+
+Après une modification, redémarrez Claude Code ou opencode.
+Une réinstallation (mise à jour) garde vos réglages.
+
+
+---------------------------------------------------------------------
+7. RÈGLES DE SÉCURITÉ DU SERVEUR
+---------------------------------------------------------------------
+
+  - Copie de sauvegarde dans _sauvegardes (à côté du classeur) avant
+    chaque modification de macro ou de cellules.
+  - Jamais d'enregistrement automatique : c'est vous (ou Claude, à
+    votre demande) qui enregistrez.
+  - Jamais de macros enregistrées dans un fichier .xlsx (elles seraient
+    perdues) : utilisez .xlsm.
+  - Jamais d'écrasement de fichier ou de cellules remplies sans accord.
+  - Le serveur ne ferme jamais un classeur que vous avez ouvert vous-même.
+  - Une macro arrêtée sur une boîte de message (MsgBox) bloque Excel :
+    fermez la boîte vous-même.
